@@ -11,14 +11,6 @@
       return response.ok && (await response.json()).service === "physresponse-star";
     } catch { return false; }
   }
-  available().then(ok => {
-    if (!ok) return;
-    const connect = document.createElement("a");
-    connect.href = new URL("authorize", backend);
-    connect.textContent = "Enable one-click Star";
-    const resources = document.querySelector("#resources");
-    if (resources) resources.appendChild(connect);
-  });
   link.addEventListener("click", async (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey) return;
