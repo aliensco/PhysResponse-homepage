@@ -332,11 +332,21 @@
     <div class="container narrow">
       <div class="content">
         <p>
-          Book dominoes (T06) under three gravity levels. All three runs use the same initial book layout, applied force sequence and camera. Columns show simulated time since release.
+          Book dominoes (T06) under three gravity levels. All three runs use the same initial book layout, applied force sequence and camera. The three views play together from release at simulation speed.
         </p>
       </div>
     </div>
 
+    <figure class="strip" aria-label="Synchronized book-domino simulations">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-weight:600;margin-bottom:.5rem">
+        <span>1.62 m/s²</span><span>3.71 m/s²</span><span>9.81 m/s²</span>
+      </div>
+      <video id="gravity-replay" autoplay muted loop playsinline controls preload="auto"
+        style="display:block;width:100%;height:auto;border-radius:8px"
+        width="1104" height="208" poster="assets/img/strip/t06-gravity-sync.jpg"
+        src="assets/img/strip/t06-gravity-sync.mp4" aria-label="Book dominoes at lunar, Martian and Earth gravity"></video>
+    </figure>
+    <details class="strip"><summary style="cursor:pointer">Compare four release-aligned frames</summary>
     <figure class="strip">
       <div class="strip-head" aria-hidden="true">
         <span class="row-label"></span>
@@ -370,6 +380,7 @@
         Each row begins at the first active frame after the initial hold. At 1.50 s the toppling front has travelled farther along the row under Earth gravity than under lunar gravity. All twelve frames use the same crop.
       </figcaption>
     </figure>
+    </details>
     <figure class="keyframes">
       <div class="kf-grid">
         <figure>
