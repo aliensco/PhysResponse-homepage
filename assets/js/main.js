@@ -71,65 +71,6 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  /* gravity strip: every row advances on one clock ---------------------- */
-  const TIMES = ["1.00", "1.50", "2.00", "2.50"];
-  const STEP_MS = 900;
-
-  document.querySelectorAll("[data-strip]").forEach((strip) => {
-    const imgs = Array.from(strip.querySelectorAll("img[data-case]"));
-    const labels = Array.from(strip.querySelectorAll(".strip-head .time"));
-    if (!imgs.length) return;
-
-    /* preload so a frame change never shows a blank tile */
-    imgs.forEach((img) => {
-      TIMES.forEach((t) => {
-        const pre = new Image();
-        pre.src = `assets/img/strip/${img.dataset.case}_reference_${t}.jpg`;
-      });
-    });
-
-    let index = reduceMotion ? TIMES.length - 1 : 0;
-    let timer = null;
-
-    const show = () => {
-      imgs.forEach((img) => {
-        img.src = `assets/img/strip/${img.dataset.case}_reference_${TIMES[index]}.jpg`;
-      });
-      labels.forEach((el, i) => el.classList.toggle("is-active", i === index));
-    };
-
-    const start = () => {
-      if (timer || reduceMotion) return;
-      timer = window.setInterval(() => {
-        index = (index + 1) % TIMES.length;
-        show();
-      }, STEP_MS);
-    };
-
-    const stop = () => {
-      if (timer) {
-        window.clearInterval(timer);
-        timer = null;
-      }
-    };
-
-    show();
-
-    if ("IntersectionObserver" in window && !reduceMotion) {
-      new IntersectionObserver(
-        (entries) => entries.forEach((e) => (e.isIntersecting ? start() : stop())),
-        { threshold: 0.25 }
-      ).observe(strip);
-    } else {
-      start();
-    }
-
-    strip.addEventListener("click", () => {
-      strip.classList.toggle("is-paused");
-      strip.classList.contains("is-paused") ? stop() : start();
-    });
-  });
-
   /* copy bibtex --------------------------------------------------------- */
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
